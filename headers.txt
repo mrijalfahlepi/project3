@@ -1,0 +1,12 @@
+HTTP/1.1 303 See Other
+Host: localhost:8080
+Date: Sun, 03 May 2026 16:10:56 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Set-Cookie: ci_session=683b8ad5737d19bbe50615f1da6d8add; expires=Sun, 03 May 2026 18:10:56 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Pragma: no-cache
+Cache-Control: no-store, max-age=0, no-cache
+Content-Type: text/html; charset=UTF-8
+Location: http://localhost:8080/
+

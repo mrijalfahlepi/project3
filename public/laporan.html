@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Fitur Website MyBlog</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f8f9fa;color:#212529;line-height:1.7;padding:20px}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:40px 50px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+h1{font-size:24px;text-align:center;margin-bottom:6px;color:#1a1a2e}
+.subtitle{text-align:center;color:#6c757d;margin-bottom:30px;font-size:14px}
+h2{font-size:18px;color:#0d6efd;margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid #e9ecef}
+h3{font-size:15px;color:#495057;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+th,td{border:1px solid #dee2e6;padding:8px 12px;text-align:left}
+th{background:#f1f3f5;font-weight:600;color:#495057}
+tr:nth-child(even){background:#f8f9fa}
+code{background:#e9ecef;padding:2px 6px;border-radius:4px;font-size:12px;color:#d63384}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:8px;overflow-x:auto;font-size:12px;margin:10px 0 16px}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#fff}
+.badge-blue{background:#0d6efd}
+.badge-green{background:#198754}
+.badge-orange{background:#fd7e14}
+.badge-red{background:#dc3545}
+p{margin:6px 0;font-size:14px}
+ul{margin:6px 0 12px 20px;font-size:14px}
+li{margin:3px 0}
+.btn-download{display:block;width:fit-content;margin:0 auto 30px;padding:12px 32px;background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s}
+.btn-download:hover{transform:scale(1.05)}
+.info-box{background:#e7f1ff;border-left:4px solid #0d6efd;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.section-card{background:#f8f9fa;border:1px solid #e9ecef;border-radius:8px;padding:16px 20px;margin:12px 0}
+@media print{
+.btn-download{display:none!important}
+body{padding:0;background:#fff}
+.container{box-shadow:none;padding:20px 30px}
+h2{break-before:auto}
+table,pre,.section-card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="laporan">
+
+<h1>📋 LAPORAN PENJELASAN FITUR WEBSITE MyBlog</h1>
+<p class="subtitle">Framework: CodeIgniter 4 &bull; Auth: Myth:Auth &bull; CSS: Bootstrap 5 &bull; DB: MySQL</p>
+
+<button class="btn-download" onclick="window.print()">📥 Download / Print sebagai PDF</button>
+
+<!-- ARSITEKTUR -->
+<h2>1. Arsitektur Aplikasi (MVC Pattern)</h2>
+<p>Website menggunakan pola <strong>Model-View-Controller</strong>:</p>
+<table>
+<tr><th>Komponen</th><th>Lokasi</th><th>Fungsi</th></tr>
+<tr><td>Model</td><td><code>app/Models/</code></td><td>Interaksi dengan database</td></tr>
+<tr><td>View</td><td><code>app/Views/</code></td><td>Tampilan halaman HTML</td></tr>
+<tr><td>Controller</td><td><code>app/Controllers/</code></td><td>Logika bisnis, penghubung Model &amp; View</td></tr>
+<tr><td>Config</td><td><code>app/Config/</code></td><td>Konfigurasi route, database, auth, filter</td></tr>
+<tr><td>Migration</td><td><code>app/Database/Migrations/</code></td><td>Pembuatan &amp; perubahan struktur tabel</td></tr>
+</table>
+
+<!-- FITUR PUBLIK -->
+<h2>2. Fitur Sisi Publik (Frontend)</h2>
+
+<div class="section-card">
+<h3>2.1 Halaman Home (Beranda) <span class="badge badge-blue">GET /</span></h3>
+<p><strong>Controller:</strong> <code>Home::index()</code> &mdash; <strong>View:</strong> <code>app/Views/home.php</code></p>
+<p>Menampilkan hero/jumbotron "Selamat Datang" dan <strong>6 artikel terbaru</strong> berstatus <code>published</code> dalam layout grid 3 kolom (card). Setiap card berisi judul (link ke detail), nama penulis, tanggal terbit, cuplikan 120 karakter, dan tombol "Baca Selengkapnya".</p>
+<pre>// Home.php
+$data['posts'] = $postModel-&gt;where('status', 'published')-&gt;findAll(6);
+return view('home', $data);</pre>
+</div>
+
+<div class="section-card">
+<h3>2.2 Halaman Blog (Daftar Artikel) <span class="badge badge-blue">GET /post</span></h3>
+<p><strong>Controller:</strong> <code>Post::index()</code> &mdash; <strong>View:</strong> <code>app/Views/post.php</code></p>
+<p>Menampilkan <strong>seluruh artikel</strong> berstatus <code>published</code> dalam format daftar satu kolom. Setiap item berisi judul (link) dan cuplikan konten 120 karakter.</p>
+</div>
+
+<div class="section-card">
+<h3>2.3 Halaman Detail Artikel <span class="badge badge-blue">GET /post/{slug}</span></h3>
+<p><strong>Controller:</strong> <code>Post::viewPost($slug)</code> &mdash; <strong>View:</strong> <code>app/Views/post_detail.php</code></p>
+<p>Menampilkan konten lengkap satu artikel berdasarkan slug URL. Info: judul, penulis, tanggal, isi konten. Jika slug tidak ditemukan → tampilkan <strong>error 404</strong>.</p>
+<pre>$data['post'] = $post-&gt;where(['slug' =&gt; $slug, 'status' =&gt; 'published'])-&gt;first();
+if (!$data['post']) { throw PageNotFoundException::forPageNotFound(); }</pre>
+</div>
+
+<div class="section-card">
+<h3>2.4 Halaman About <span class="badge badge-blue">GET /about</span></h3>
+<p><strong>Controller:</strong> <code>Page::about()</code> &mdash; <strong>View:</strong> <code>app/Views/about.php</code></p>
+<p>Halaman statis berisi 3 card: <strong>"Siapa Aku"</strong>, <strong>"Bisa Apa Aku"</strong>, <strong>"Bagaimana Aku"</strong>.</p>
+</div>
+
+<div class="section-card">
+<h3>2.5 Halaman Contact <span class="badge badge-blue">GET /contact</span></h3>
+<p><strong>Controller:</strong> <code>Page::contact()</code> &mdash; <strong>View:</strong> <code>app/Views/contact.php</code></p>
+<p>Halaman statis berisi 3 card informasi kontak: <strong>"Alamat"</strong>, <strong>"Email"</strong>, <strong>"No.HP"</strong>.</p>
+</div>
+
+<div class="section-card">
+<h3>2.6 Halaman FAQ <span class="badge badge-blue">GET /faqs</span></h3>
+<p><strong>Controller:</strong> <code>Page::faqs()</code> &mdash; <strong>View:</strong> <code>app/Views/faqs.php</code></p>
+<p>Halaman statis berisi daftar pertanyaan (Q) dan jawaban (A) yang sering ditanyakan.</p>
+</div>
+
+<div class="section-card">
+<h3>2.7 Navbar (Navigasi Global)</h3>
+<p><strong>View:</strong> <code>app/Views/layouts/navbar.php</code></p>
+<p>Komponen navigasi di semua halaman publik. Menu: Home, About, Blog, Contact, FAQ. Warna gelap, fixed top, responsive.</p>
+<ul>
+<li><strong>Jika sudah login:</strong> Tampil tombol "Admin Dashboard" + "Logout"</li>
+<li><strong>Jika belum login:</strong> Tampil tombol "Login" + "Register"</li>
+</ul>
+</div>
+
+<!-- FITUR AUTH -->
+<h2>3. Fitur Autentikasi (Myth:Auth)</h2>
+
+<table>
+<tr><th>Fitur</th><th>URL</th><th>Penjelasan</th></tr>
+<tr><td><span class="badge badge-green">Login</span></td><td><code>/login</code></td><td>Masuk ke sistem dengan email/username + password</td></tr>
+<tr><td><span class="badge badge-green">Register</span></td><td><code>/register</code></td><td>Buat akun baru. Aktivasi email dinonaktifkan, akun langsung aktif</td></tr>
+<tr><td><span class="badge badge-red">Logout</span></td><td><code>/logout</code></td><td>Hapus session, kembali ke halaman utama</td></tr>
+</table>
+
+<div class="info-box">
+<strong>Konfigurasi Auth</strong> (file: <code>app/Config/Auth.php</code>):<br>
+&bull; <code>$requireActivation = null</code> → Aktivasi email dinonaktifkan<br>
+&bull; <code>$passwordValidators = []</code> → Validator password dikosongkan untuk kompatibilitas CI4 v4.7+
+</div>
+
+<div class="info-box">
+<strong>Filter Login</strong> (file: <code>app/Config/Filters.php</code>):<br>
+Semua route <code>/admin/*</code> dilindungi filter <code>login</code>. Pengguna yang belum login akan diarahkan ke halaman login otomatis.
+</div>
+
+<!-- FITUR ADMIN -->
+<h2>4. Fitur Sisi Admin (Backend)</h2>
+<p>Semua halaman admin <strong>dilindungi filter login</strong> — hanya pengguna terautentikasi yang dapat mengakses.</p>
+
+<div class="section-card">
+<h3>4.1 Dashboard Admin — Daftar Artikel <span class="badge badge-orange">GET /admin/post</span></h3>
+<p><strong>Controller:</strong> <code>PostAdmin::index()</code> &mdash; <strong>View:</strong> <code>app/Views/admin/admin_post_list.php</code></p>
+<p>Menampilkan <strong>semua artikel</strong> (published &amp; draft) dalam tabel dengan kolom: No, Title + tanggal, Status (hijau/abu-abu), dan Action (Preview, Edit, Delete).</p>
+<p>Navbar admin memiliki menu: Blog, New Post, Setting, Login/Logout.</p>
+</div>
+
+<div class="section-card">
+<h3>4.2 Tambah Artikel Baru (Create) <span class="badge badge-orange">GET/POST /admin/post/new</span></h3>
+<p><strong>Controller:</strong> <code>PostAdmin::create()</code> &mdash; <strong>View:</strong> <code>app/Views/admin/admin_post_create.php</code></p>
+<p>Form berisi: <strong>Title</strong> (wajib), <strong>Content</strong> (textarea), dan 2 tombol submit: <strong>"Publish"</strong> atau <strong>"Save to Draft"</strong>. Slug di-generate otomatis dari judul via <code>url_title()</code>.</p>
+<pre>$post-&gt;insert([
+    "title"   =&gt; $this-&gt;request-&gt;getPost('title'),
+    "content" =&gt; $this-&gt;request-&gt;getPost('content'),
+    "status"  =&gt; $this-&gt;request-&gt;getPost('status'),
+    "slug"    =&gt; url_title($this-&gt;request-&gt;getPost('title'), '-', TRUE)
+]);</pre>
+</div>
+
+<div class="section-card">
+<h3>4.3 Edit Artikel (Update) <span class="badge badge-orange">GET/POST /admin/post/{id}/edit</span></h3>
+<p><strong>Controller:</strong> <code>PostAdmin::edit($id)</code> &mdash; <strong>View:</strong> <code>app/Views/admin/admin_post_update.php</code></p>
+<p>Form edit dengan data artikel yang dimuat berdasarkan ID. Field: Title, Content, Status. Validasi: ID dan Title wajib terisi.</p>
+</div>
+
+<div class="section-card">
+<h3>4.4 Hapus Artikel (Delete) <span class="badge badge-red">GET /admin/post/{id}/delete</span></h3>
+<p><strong>Controller:</strong> <code>PostAdmin::delete($id)</code></p>
+<p>Menghapus artikel dari database. Sebelum hapus, muncul <strong>modal konfirmasi Bootstrap</strong> dengan pesan peringatan. Setelah dihapus → redirect ke daftar artikel.</p>
+</div>
+
+<div class="section-card">
+<h3>4.5 Preview Artikel <span class="badge badge-orange">GET /admin/post/{id}/preview</span></h3>
+<p><strong>Controller:</strong> <code>PostAdmin::preview($id)</code> &mdash; <strong>View:</strong> <code>app/Views/post_detail.php</code></p>
+<p>Preview artikel berdasarkan ID (bukan slug). Admin bisa melihat artikel draft sebelum dipublikasikan. Dibuka di tab baru.</p>
+</div>
+
+<!-- DATABASE -->
+<h2>5. Struktur Database</h2>
+
+<h3>5.1 Tabel <code>posts</code></h3>
+<table>
+<tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+<tr><td><code>id</code></td><td>INT(5), AI, PK</td><td>ID unik artikel</td></tr>
+<tr><td><code>title</code></td><td>VARCHAR(255)</td><td>Judul artikel</td></tr>
+<tr><td><code>author</code></td><td>VARCHAR(100)</td><td>Nama penulis, default: "John Doe"</td></tr>
+<tr><td><code>content</code></td><td>TEXT, NULL</td><td>Isi konten artikel</td></tr>
+<tr><td><code>status</code></td><td>ENUM('published','draft')</td><td>Status publikasi, default: draft</td></tr>
+<tr><td><code>slug</code></td><td>VARCHAR(100), UNIQUE</td><td>URL-friendly title</td></tr>
+<tr><td><code>created_at</code></td><td>DATETIME</td><td>Waktu dibuat (otomatis)</td></tr>
+</table>
+
+<p><strong>File Migration:</strong></p>
+<ul>
+<li><code>2026-04-13-070038_CreatePostsTable.php</code> — Membuat tabel posts awal</li>
+<li><code>2026-04-13-071608_AlterPostsTable.php</code> — Menambahkan kolom slug</li>
+</ul>
+
+<h3>5.2 Tabel Autentikasi (Myth:Auth)</h3>
+<table>
+<tr><th>Tabel</th><th>Fungsi</th></tr>
+<tr><td><code>users</code></td><td>Data pengguna (email, username, password hash)</td></tr>
+<tr><td><code>auth_groups</code></td><td>Daftar group/role</td></tr>
+<tr><td><code>auth_permissions</code></td><td>Daftar permission</td></tr>
+<tr><td><code>auth_logins</code></td><td>Log aktivitas login</td></tr>
+<tr><td><code>auth_tokens</code></td><td>Token remember-me</td></tr>
+<tr><td><code>auth_reset_attempts</code></td><td>Percobaan reset password</td></tr>
+</table>
+
+<!-- MODEL -->
+<h2>6. Model Data — PostModel</h2>
+<p><strong>File:</strong> <code>app/Models/PostModel.php</code></p>
+<pre>protected $table            = 'posts';
+protected $primaryKey       = 'id';
+protected $useAutoIncrement = true;
+protected $allowedFields    = ['title', 'content', 'status', 'author', 'slug'];</pre>
+<p>Model ini menangani semua operasi CRUD pada tabel <code>posts</code>.</p>
+
+<!-- ROUTING -->
+<h2>7. Routing (Peta URL)</h2>
+<p><strong>File:</strong> <code>app/Config/Routes.php</code></p>
+
+<h3>Route Publik</h3>
+<table>
+<tr><th>Method</th><th>URL</th><th>Controller</th><th>Fungsi</th></tr>
+<tr><td>GET</td><td><code>/</code></td><td>Home::index</td><td>Halaman beranda</td></tr>
+<tr><td>GET</td><td><code>/about</code></td><td>Page::about</td><td>Halaman tentang</td></tr>
+<tr><td>GET</td><td><code>/contact</code></td><td>Page::contact</td><td>Halaman kontak</td></tr>
+<tr><td>GET</td><td><code>/faqs</code></td><td>Page::faqs</td><td>Halaman FAQ</td></tr>
+<tr><td>GET</td><td><code>/post</code></td><td>Post::index</td><td>Daftar artikel</td></tr>
+<tr><td>GET</td><td><code>/post/{slug}</code></td><td>Post::viewPost</td><td>Detail artikel</td></tr>
+</table>
+
+<h3>Route Admin (wajib login)</h3>
+<table>
+<tr><th>Method</th><th>URL</th><th>Controller</th><th>Fungsi</th></tr>
+<tr><td>GET</td><td><code>/admin/post</code></td><td>PostAdmin::index</td><td>Daftar artikel admin</td></tr>
+<tr><td>GET</td><td><code>/admin/post/{id}/preview</code></td><td>PostAdmin::preview</td><td>Preview artikel</td></tr>
+<tr><td>GET/POST</td><td><code>/admin/post/new</code></td><td>PostAdmin::create</td><td>Tambah artikel</td></tr>
+<tr><td>GET/POST</td><td><code>/admin/post/{id}/edit</code></td><td>PostAdmin::edit</td><td>Edit artikel</td></tr>
+<tr><td>GET</td><td><code>/admin/post/{id}/delete</code></td><td>PostAdmin::delete</td><td>Hapus artikel</td></tr>
+</table>
+
+<!-- RINGKASAN FILE -->
+<h2>8. Ringkasan File Proyek</h2>
+<table>
+<tr><th>Komponen</th><th>Jumlah</th><th>File</th></tr>
+<tr><td>Controllers</td><td>4</td><td>Home.php, Page.php, Post.php, PostAdmin.php</td></tr>
+<tr><td>Models</td><td>1</td><td>PostModel.php</td></tr>
+<tr><td>Views Publik</td><td>6</td><td>home.php, post.php, post_detail.php, about.php, contact.php, faqs.php</td></tr>
+<tr><td>Views Admin</td><td>3</td><td>admin_post_list.php, admin_post_create.php, admin_post_update.php</td></tr>
+<tr><td>Views Layout</td><td>1</td><td>navbar.php</td></tr>
+<tr><td>Migrations</td><td>2</td><td>CreatePostsTable.php, AlterPostsTable.php</td></tr>
+<tr><td>Config Kustom</td><td>3</td><td>Routes.php, Auth.php, Filters.php</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>20</strong></td><td></td></tr>
+</table>
+
+<br>
+<p style="text-align:center;color:#6c757d;font-size:12px">Dokumen ini di-generate untuk keperluan laporan &mdash; MyBlog CodeIgniter 4 Project</p>
+
+</div>
+
+</body>
+</html>
